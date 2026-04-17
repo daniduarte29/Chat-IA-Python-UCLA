@@ -1,0 +1,21 @@
+sequenceDiagram
+    autonumber
+    participant U as Usuario
+    participant P as Programa Python (main.py)
+    participant L as LLM (Llama-3.3-70b)
+
+    Note over U, L: Secuencia con historial de conversación
+
+    P->>P: Inicializa colorama y limpia pantalla
+    P->>P: Inicializa historial con mensaje system
+    P->>P: Carga la clave en `cliente = Groq(api_key="TU_CLAVE_AQUI")`
+    U->>P: a) Ingresa un mensaje
+    P->>P: Agrega el mensaje del usuario al historial
+    P->>L: Envía `messages` con el historial completo al modelo
+    activate L
+    L-->>L: Genera respuesta contextual
+    L->>P: Retorna la respuesta
+    deactivate L
+    P->>P: Procesa y formatea la respuesta
+    P->>P: Guarda la respuesta del asistente en el historial
+    P->>U: Muestra la respuesta formateada
